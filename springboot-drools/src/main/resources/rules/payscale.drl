@@ -1,0 +1,22 @@
+package drool.files;
+import com.example.springboot.drools.model.Employee;
+import com.example.springboot.drools.model.Scale;
+global com.example.springboot.drools.model.PayScale pay;
+
+rule "high incentive"
+
+when
+    employee: Employee(salary >10000 ,Employee designation == "Manager");
+then
+    pay.setPayScale(1000l, Scale.HIGH);
+end
+
+rule "low incentive"
+
+when
+    employee: Employee(salary < 2000 && designation == "Developer");
+then
+    pay.setPayScale(10l, Scale.LOW);
+end
+
+
